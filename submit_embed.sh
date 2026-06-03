@@ -11,8 +11,11 @@
 #SBATCH --mail-type=BEGIN,END,FAIL
 #SBATCH --mail-user=omar_dovesi@uri.edu
 
+module load python/3.12.3
+module load cuda/12.6
+
 # Install dependencies
-pip install httpx httpcore typing_extensions importlib_metadata qdrant-client==1.9.0 datasets einops biopython tqdm --break-system-packages --quiet
+pip install torch transformers httpx httpcore typing_extensions importlib_metadata qdrant-client==1.9.0 datasets einops biopython tqdm --break-system-packages --quiet
 
 # Start Qdrant server with config file
 /home/omar_dovesi_uri_edu/qdrant --config-path /home/omar_dovesi_uri_edu/qdrant_config/config.yaml &
